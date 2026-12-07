@@ -55,7 +55,19 @@
     color: var(--ink-soft);
   }
   .brand strong{ color: var(--ink); font-weight:700; }
-  .brand .tag{ color: var(--gold); }
+  .brand .tag{ color: var(--gold); white-space: nowrap; }
+  .brand-right{ display:flex; align-items:center; gap: 22px; }
+  .back{
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--gold-dim);
+    padding: 9px 16px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .back:hover{ background: var(--gold); color: #14130f; }
 
   .eyebrow{
     font-size: 15px;
@@ -266,14 +278,26 @@
   }
   .method-note strong{ color: var(--ink); font-weight: 600; }
 
-  @media (max-width: 720px){
+  @media (max-width: 900px){
     .case{ grid-template-columns: 1fr; gap: 16px; }
     .case-body .blocks{ grid-template-columns: 1fr; gap: 18px; }
-    .totals{ grid-template-columns: 1fr; }
     .stats{ grid-template-columns: 1fr 1fr; }
     .stats.sales{ grid-template-columns: 1fr 1fr; }
-    .stats > div:first-child{ grid-column: 1 / -1; }
+    .stats:not(.sales) > div:first-child{ grid-column: 1 / -1; }
+    .stats > div:last-child:nth-child(odd){ grid-column: 1 / -1; }
+    .stats:not(.sales) > div:last-child:nth-child(even){ grid-column: 1 / -1; }
   }
+  @media (max-width: 720px){
+    .totals{ grid-template-columns: 1fr; }
+    .totals > div{ padding: 18px 22px; }
+    header{ padding: 36px 0 40px; }
+    .brand{ margin-bottom: 36px; font-size: 13px; letter-spacing: 0.1em; gap: 12px; }
+    .brand .tag{ display:none; }
+    .back{ padding: 8px 12px; font-size: 12px; letter-spacing: 0.08em; }
+    .eyebrow{ font-size: 13px; letter-spacing: 0.16em; }
+    .lede{ font-size: 17px; }
+  }
+
 
   /* ---------- REVIEWS ---------- */
   .reviews-grid{
@@ -333,6 +357,7 @@
     font-family:'Source Serif 4', serif;
     color: var(--ink-soft);
     font-size: 16px;
+    line-height: 1.6;
     max-width: 460px;
     margin: 0 auto 30px;
   }
@@ -358,6 +383,7 @@
 
   footer{
     border-top: 1px solid var(--hairline);
+    margin-top: 56px;
     padding: 28px 0 48px;
     font-size: 13px;
     color: var(--ink-faint);
@@ -367,7 +393,19 @@
     gap: 10px;
   }
   footer a{ color: var(--ink-faint); text-decoration: none; margin-left: 18px; }
+  footer span:last-child{ display:flex; flex-wrap:wrap; gap: 6px 0; }
   footer a:hover{ color: var(--gold); }
+
+  /* ---------- MOBILE (override finali) ---------- */
+  @media (max-width: 720px){
+    .cta{ margin: 56px 0 48px; padding: 40px 22px; }
+    .btn{ display:block; padding: 15px 18px; }
+    .case-review{ margin-top: 20px; }
+    .review{ padding: 22px 20px; }
+    .method-note{ padding: 18px 18px; }
+    footer{ margin-top: 40px; flex-direction: column; }
+    footer a{ margin-left: 0; margin-right: 18px; }
+  }
 </style>
 </head>
 <body>
@@ -379,7 +417,10 @@
   <header>
     <div class="brand">
       <span><strong>Matteo Pasero</strong> Marketing</span>
-      <span class="tag">Case Study</span>
+      <span class="brand-right">
+        <span class="tag">Case Study</span>
+        <a class="back" href="https://matteopasero.it">← Torna al sito</a>
+      </span>
     </div>
 
     <p class="eyebrow">Numeri dagli account pubblicitari</p>
@@ -388,12 +429,12 @@
 
     <div class="totals">
       <div>
-        <div class="num">1.805</div>
-        <div class="label">contatti e prenotazioni ricevuti</div>
-      </div>
-      <div>
         <div class="num">19.101€</div>
         <div class="label">di spesa pubblicitaria in totale</div>
+      </div>
+      <div>
+        <div class="num">1.805</div>
+        <div class="label">contatti e prenotazioni ricevuti</div>
       </div>
       <div>
         <div class="num">10,58€</div>
