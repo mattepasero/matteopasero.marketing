@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Case Study — Matteo Pasero Marketing</title>
+<meta name="description" content="I numeri reali dei nostri clienti: casi studio di undici attività sulle campagne Facebook e Instagram, con dati da Ads Manager e dai CRM, aggiornati al 7 dicembre 2026.">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
 
@@ -84,12 +85,43 @@
   h1 em{ font-style: normal; color: var(--gold); }
 
   .lede{
-    max-width: 600px;
+    max-width: 640px;
     font-family:'Source Serif 4', serif;
     font-size: 19px;
     line-height: 1.6;
     color: var(--ink-soft);
     margin: 0;
+  }
+
+  /* ---------- TOTALS ---------- */
+  .totals{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--hairline);
+    border: 1px solid var(--hairline);
+    margin: 44px 0 0;
+  }
+  .totals > div{
+    background: var(--bg-panel);
+    padding: 26px 28px;
+  }
+  .totals .num{
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--gold);
+  }
+  .totals .label{
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+  .totals-note{
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    margin: 12px 0 0;
   }
 
   /* ---------- SECTION HEADS ---------- */
@@ -133,12 +165,43 @@
   }
   .case-head .result .accent{ color: var(--gold); }
 
+  /* stats row */
+  .stats{
+    display:grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--hairline);
+    border: 1px solid var(--hairline);
+    margin-bottom: 26px;
+  }
+  .stats > div{
+    background: var(--bg-panel);
+    padding: 14px 16px;
+  }
+  .stats .stat-label{
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 6px;
+  }
+  .stats .stat-value{
+    font-family:'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .stats .stat-value.small{ font-size: 16px; font-weight: 600; line-height: 1.3; padding-top: 4px; }
+  .stats .stat-value.gold{ color: var(--gold); }
+
   .case-body .blocks{
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 28px;
     margin-bottom: 22px;
   }
+  .case-body .blocks.single{ grid-template-columns: 1fr; }
   .case-body .block-label{
     font-size: 11px;
     letter-spacing: 0.12em;
@@ -181,9 +244,35 @@
   }
   .case-body cite::before{ content: '— '; }
 
+  .stats.sales{
+    grid-template-columns: repeat(var(--n,4), 1fr);
+    margin-bottom: 8px;
+  }
+  .stats-note{
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-faint);
+    margin: 0 0 26px;
+  }
+
+  .method-note{
+    margin: 34px 0 0;
+    padding: 20px 24px;
+    border-left: 2px solid var(--gold-dim);
+    background: var(--bg-panel);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  .method-note strong{ color: var(--ink); font-weight: 600; }
+
   @media (max-width: 720px){
     .case{ grid-template-columns: 1fr; gap: 16px; }
     .case-body .blocks{ grid-template-columns: 1fr; gap: 18px; }
+    .totals{ grid-template-columns: 1fr; }
+    .stats{ grid-template-columns: 1fr 1fr; }
+    .stats.sales{ grid-template-columns: 1fr 1fr; }
+    .stats > div:first-child{ grid-column: 1 / -1; }
   }
 
   /* ---------- REVIEWS ---------- */
@@ -195,6 +284,8 @@
     margin-top: 34px;
     border: 1px solid var(--hairline);
   }
+  .reviews-grid.single{ grid-template-columns: 1fr; }
+  .case-review{ margin-top: 26px; border: 1px solid var(--hairline); }
   .review{
     background: var(--bg-panel);
     padding: 30px 32px;
@@ -291,215 +382,337 @@
       <span class="tag">Case Study</span>
     </div>
 
-    <p class="eyebrow">I risultati raggiunti insieme</p>
-    <h1>Da dove partivano, <em>cosa ho fatto,</em> dove sono arrivati.</h1>
-    <p class="lede">Ogni storia nasce da un problema vero: a volte partiamo da zero con attività che vogliono crescere, a volte facciamo rinascere campagne già pubblicate che non stavano portando i risultati desiderati. Quello che segue è il lavoro fatto insieme e i risultati raggiunti.</p>
+    <p class="eyebrow">Numeri dagli account pubblicitari</p>
+    <h1>Ecco la differenza tra noi e le altre agenzie di marketing: <em>i numeri reali dei nostri clienti.</em></h1>
+    <p class="lede">Ecco i casi studio di undici attività, sulle campagne pubblicitarie su Facebook e Instagram, partite tra giugno e novembre 2026. I numeri arrivano dagli Ads Manager e dai CRM dei clienti e sono aggiornati al 7 dicembre 2026. Per “contatto” indichiamo <strong>una persona che ha lasciato i suoi dati</strong> di contatto dopo aver compilato un <strong>modulo profilante costruito per escludere i perditempo</strong>. Il costo per contatto è la spesa pubblicitaria divisa per i contatti ricevuti.</p>
+
+    <div class="totals">
+      <div>
+        <div class="num">1.805</div>
+        <div class="label">contatti e prenotazioni ricevuti</div>
+      </div>
+      <div>
+        <div class="num">19.101€</div>
+        <div class="label">di spesa pubblicitaria in totale</div>
+      </div>
+      <div>
+        <div class="num">10,58€</div>
+        <div class="label">costo medio per contatto</div>
+      </div>
+    </div>
+    <p class="totals-note">Totali delle undici attività qui sotto.</p>
   </header>
 
   <div class="section-head">
     <h2>I casi.</h2>
-    <p>Ogni caso è un problema reale, risolto prima di lanciare la prima campagna.</p>
+    <p>Per ogni attività: cosa ho impostato e i numeri dell'account.</p>
   </div>
 
-  <div class="case">
-    <div class="case-head">
-      <div class="sector">Idraulico a Rimini</div>
-      <div class="result">Da pochi contatti a <span class="accent">5 al giorno</span></div>
-    </div>
-    <div class="case-body">
-      <div class="blocks">
-        <div>
-          <div class="block-label">Situazione iniziale</div>
-          <div class="block-text">Roberto era seguito da un'agenzia che pubblicava ogni tanto qualche post nei gruppi Facebook della zona. Nessuna strategia dietro, solo presenza sporadica — invisibile nella marea di annunci simili che si vedono in quel settore.</div>
-        </div>
-        <div>
-          <div class="block-label">Cosa ho fatto</div>
-          <div class="block-text">Abbiamo rivisto tutta la pubblicità e ristrutturato completamente il processo di vendita. Le richieste buone arrivano in tempo reale al team vendite, con gli strumenti giusti per gestire le trattative senza perdere tempo.</div>
-        </div>
-      </div>
-      <blockquote>Dai... è il nostro momento!!!<cite>Roberto, idraulico</cite></blockquote>
-    </div>
-  </div>
-
-  <div class="case">
-    <div class="case-head">
-      <div class="sector">Termoidraulica</div>
-      <div class="result">Costo a contatto da 50€ a <span class="accent">13€</span></div>
-    </div>
-    <div class="case-body">
-      <div class="blocks">
-        <div>
-          <div class="block-label">Situazione iniziale</div>
-          <div class="block-text">Fabio aveva già delle campagne attive, ma il costo per contatto era salito a 50€: il pubblico raggiunto era diventato sempre più generico, e quindi più caro da convertire.</div>
-        </div>
-        <div>
-          <div class="block-label">Cosa ho fatto</div>
-          <div class="block-text">Ho analizzato il mercato locale, i competitor e individuato la USP di Fabio, poi ho testato diversi angoli di comunicazione fino a isolare quelli che portavano persone davvero interessate, non solo curiosi. Il costo per contatto è sceso da 50€ a 13€.</div>
-        </div>
-      </div>
-      <blockquote>I contatti sono i migliori che abbiamo mai ricevuto in termini di qualità e il costo per contatto è stato dimezzato, direi perfetto.<cite>Fabio S., termoidraulica</cite></blockquote>
-    </div>
-  </div>
-
-  <div class="case">
-    <div class="case-head">
-      <div class="sector">Compravendita auto tra privati</div>
-      <div class="result"><span class="accent">46 richieste</span> in meno di due settimane</div>
-    </div>
-    <div class="case-body">
-      <div class="blocks">
-        <div>
-          <div class="block-label">Situazione iniziale</div>
-          <div class="block-text">Una startup che, nonostante i tentativi precedenti, non era mai riuscita a generare un flusso reale di richieste. Un servizio nuovo per il mercato, che le persone non sapevano ancora di poter cercare.</div>
-        </div>
-        <div>
-          <div class="block-label">Cosa ho fatto</div>
-          <div class="block-text">Ho girato dei video pensati per parlare alla pancia delle persone, non alla testa, per far emergere un bisogno che ancora non si erano poste. Chi rispondeva entrava in un funnel volutamente semplice all'inizio, reso via via più selettivo — con più domande — per lasciare passare solo i contatti davvero interessati.</div>
-        </div>
-      </div>
-      <blockquote>Non mi aspettavo un riscontro così rapido: in due settimane avevamo già più contatti di quanti riuscissimo a gestire.<cite>Tony, compravendita auto</cite></blockquote>
-    </div>
-  </div>
-
-  <div class="case">
-    <div class="case-head">
-      <div class="sector">Personalizzazione mezzi commerciali</div>
-      <div class="result">Una flotta di <span class="accent">10 camion</span> in una settimana</div>
-    </div>
-    <div class="case-body">
-      <div class="blocks">
-        <div>
-          <div class="block-label">Situazione iniziale</div>
-          <div class="block-text">Filippo veniva da un'esperienza con un'agenzia di comunicazione classica: pubblicità pensata per farsi vedere, non per portare qualcuno a fare qualcosa.</div>
-        </div>
-        <div>
-          <div class="block-label">Cosa ho fatto</div>
-          <div class="block-text">Ho impostato un sistema a risposta diretta, una specie di configuratore — lo stesso principio usato dai grandi marchi auto sui loro siti. La persona sceglie subito la grafica del proprio mezzo, senza chiamare o aspettare un preventivo. Nella prima settimana è arrivata la richiesta di personalizzare un'intera flotta di 10 camion.</div>
-        </div>
-      </div>
-      <blockquote>Ciao... si si ho visto... Cazzarola... li stiamo gestendo da stamattina, ti tengo aggiornato.<cite>Filippo, personalizzazione mezzi</cite></blockquote>
-    </div>
-  </div>
-
-  <div class="case">
-    <div class="case-head">
-      <div class="sector">Centro estetico — Open Day</div>
-      <div class="result"><span class="accent">17 vendite</span> in 15 giorni</div>
-    </div>
-    <div class="case-body">
-      <div class="blocks">
-        <div>
-          <div class="block-label">Situazione iniziale</div>
-          <div class="block-text">Simone voleva lanciare un Open Day per il suo centro estetico, con un budget pubblicitario contenuto.</div>
-        </div>
-        <div>
-          <div class="block-label">Cosa ho fatto</div>
-          <div class="block-text">Con appena 300€ di budget pubblicitario, abbiamo pubblicizzato l'Open Day. In meno di 15 giorni di campagne sono stati venduti 17 trattamenti, per un ritorno di oltre 4 volte l'investimento.</div>
-        </div>
-      </div>
-      <blockquote>Open day riuscito benissimo, pensavamo di organizzarne un altro per il mese prossimo... secondo te si può fare?<cite>Simone, centro estetico</cite></blockquote>
-    </div>
-  </div>
-
-  <div class="case">
-    <div class="case-head">
-      <div class="sector">Azienda di serramenti</div>
-      <div class="result"><span class="accent">15€</span> a lead sui serramenti</div>
-    </div>
-    <div class="case-body">
-      <div class="blocks">
-        <div>
-          <div class="block-label">Situazione iniziale</div>
-          <div class="block-text">L'azienda non aveva ancora un modo efficace per raccontare la propria offerta di serramenti.</div>
-        </div>
-        <div>
-          <div class="block-label">Cosa ho fatto</div>
-          <div class="block-text">Con poco più di 450€ di budget pubblicitario mensile, abbiamo trovato un modo unico per raccontare l'offerta dell'azienda. Dopo il lancio delle campagne sono arrivati molti lead, ma con difficoltà a portarli in chiusura: analizzato il reparto vendite, abbiamo individuato i problemi e il mese successivo sono stati chiusi diversi preventivi.</div>
-        </div>
-      </div>
-      <blockquote>Eravamo pronti a gettare la spugna ma questo mese abbiamo chiuso benissimo! Grazie per i consigli, sembra assurdo che così poco possa fare una differenza così grande.<cite>Claudia, azienda di serramenti</cite></blockquote>
-    </div>
-  </div>
-
+  <!-- 1 · ATELIER SPOSA -->
   <div class="case">
     <div class="case-head">
       <div class="sector">Atelier abiti da sposa</div>
-      <div class="result">ROI 25x: <span class="accent">15.000€</span> in un mese</div>
+      <div class="result"><span class="accent">142 contatti</span> e 133.562€ di vendite registrate</div>
     </div>
     <div class="case-body">
+      <div class="stats">
+        <div><div class="stat-label">Periodo</div><div class="stat-value small">Dal 14 agosto 2026</div></div>
+        <div><div class="stat-label">Spesa</div><div class="stat-value">2.282€</div></div>
+        <div><div class="stat-label">Contatti</div><div class="stat-value">142</div></div>
+        <div><div class="stat-label">Per contatto</div><div class="stat-value gold">16,07€</div></div>
+      </div>
+      <div class="stats sales">
+        <div><div class="stat-label">Acquisti registrati</div><div class="stat-value">66</div></div>
+        <div><div class="stat-label">Vendite registrate</div><div class="stat-value">133.562€</div></div>
+        <div><div class="stat-label">Spesa in pubblicità</div><div class="stat-value">2.282€</div></div>
+        <div><div class="stat-label">Vendite per ogni € speso</div><div class="stat-value gold">58€</div></div>
+      </div>
+      <p class="stats-note">Dal CRM dell'atelier: abiti da sposa, abiti da sposo e accessori acquistati da chi ha compilato il modulo tra il 14 agosto e il 25 novembre 2026, aggiornato al 6 dicembre. Sono incassi reali, al lordo dei costi dell'attività.</p>
       <div class="blocks">
         <div>
-          <div class="block-label">Situazione iniziale</div>
-          <div class="block-text">Le campagne precedenti portavano diversi lead ma pochi appuntamenti.</div>
+          <div class="block-label">Punto di partenza</div>
+          <div class="block-text">Le campagne precedenti portavano diversi contatti ma pochi appuntamenti.</div>
         </div>
         <div>
           <div class="block-label">Cosa ho fatto</div>
-          <div class="block-text">Abbiamo cambiato rotta e costruito un funnel da zero: con 600€ di budget sono arrivati 48 lead e 40 appuntamenti, con una direzione decisamente ottima per un funnel appena avviato.</div>
+          <div class="block-text">Ho costruito un modulo con più domande, pensato per far arrivare all'atelier persone già in target.</div>
         </div>
       </div>
       <blockquote>...intanto questo weekend abbiamo quattro appuntamenti provenienti dalla sponsorizzata: quattro clienti hanno già acquistato nei giorni scorsi e ora ne sono arrivati altri quattro, che hanno confermato l'appuntamento per la settimana prossima.<cite>Maria Milena, atelier abiti da sposa</cite></blockquote>
     </div>
   </div>
 
+  <!-- 2 · ACQUISIZIONE AUTO USATE -->
   <div class="case">
     <div class="case-head">
-      <div class="sector">Agenzia di incontri</div>
-      <div class="result"><span class="accent">48 contatti</span> in una settimana</div>
+      <div class="sector">Acquisizione autovetture usate per rivendita</div>
+      <div class="result"><span class="accent">529 contatti</span> acquisiti con 5.134€ di pubblicità</div>
     </div>
     <div class="case-body">
+      <div class="stats">
+        <div><div class="stat-label">Periodo</div><div class="stat-value small">Dal 18 giugno 2026, ancora attiva</div></div>
+        <div><div class="stat-label">Spesa</div><div class="stat-value">5.134€</div></div>
+        <div><div class="stat-label">Contatti</div><div class="stat-value">529</div></div>
+        <div><div class="stat-label">Per contatto</div><div class="stat-value gold">9,70€</div></div>
+      </div>
+      <div class="stats sales" style="--n:3">
+        <div><div class="stat-label">Valutazioni fissate</div><div class="stat-value">22</div></div>
+        <div><div class="stat-label">Auto acquisite</div><div class="stat-value">21</div></div>
+        <div><div class="stat-label">Pubblicità per auto acquisita</div><div class="stat-value gold">245€</div></div>
+      </div>
+      <p class="stats-note">Dal CRM del cliente, al 6 dicembre 2026. Un'auto acquisita è un incarico di vendita di un'auto di un privato che ha compilato il modulo.</p>
+      <div class="blocks single">
+        <div>
+          <div class="block-label">Cosa ho fatto</div>
+          <div class="block-text">Una campagna continua con un modulo progressivo per escludere le auto non in target. In quasi sei mesi la campagna ha speso oltre 5.000€, con un costo medio per contatto sotto i 10€. I contatti dopo l'acquisizione ricevono un messaggio automatico su WhatsApp e passano al team commerciale dell'azienda, che li richiama.</div>
+        </div>
+      </div>
+      <div class="review case-review">
+        <div class="stars">★★★★★</div>
+        <p>Super disponibile, sempre pronto a risolvere problemi: quando si lavora con la passione e la dedizione lo si capisce subito!</p>
+        <div class="who"><strong>CarAmica</strong><span>Google Recensioni</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 · AGENZIA PER SINGLE -->
+  <div class="case">
+    <div class="case-head">
+      <div class="sector">Agenzia per single</div>
+      <div class="result"><span class="accent">270 contatti</span> a 4,80€ l'uno</div>
+    </div>
+    <div class="case-body">
+      <div class="stats">
+        <div><div class="stat-label">Periodo</div><div class="stat-value small">Dal 1° settembre 2026, ancora attiva</div></div>
+        <div><div class="stat-label">Spesa</div><div class="stat-value">1.296€</div></div>
+        <div><div class="stat-label">Contatti</div><div class="stat-value">270</div></div>
+        <div><div class="stat-label">Per contatto</div><div class="stat-value gold">4,80€</div></div>
+      </div>
+      <div class="stats sales" style="--n:3">
+        <div><div class="stat-label">Appuntamenti fissati</div><div class="stat-value">76</div></div>
+        <div><div class="stat-label">Spesa</div><div class="stat-value">1.296€</div></div>
+        <div><div class="stat-label">Per appuntamento fissato</div><div class="stat-value gold">17,06€</div></div>
+      </div>
+      <p class="stats-note">Appuntamenti fissati dall'agenzia con i contatti della campagna, secondo il suo CRM al 6 dicembre 2026.</p>
       <div class="blocks">
         <div>
-          <div class="block-label">Situazione iniziale</div>
-          <div class="block-text">Anna partiva da zero.</div>
+          <div class="block-label">Punto di partenza</div>
+          <div class="block-text">L'agenzia ha aperto a dicembre 2025. Prima di lavorare insieme aveva provato da sola con qualche sponsorizzata, e i contatti arrivati erano fuori target.</div>
         </div>
         <div>
           <div class="block-label">Cosa ho fatto</div>
-          <div class="block-text">Abbiamo studiato assieme l'offerta, registrato i contenuti e lanciato delle campagne con 100€ di budget, che hanno prodotto 48 contatti in una settimana — oltre a tanti messaggi diretti da gestire.</div>
+          <div class="block-text">Una campagna che porta le persone su un modulo con alcune domande di qualifica. Meta mostra l'annuncio a persone simili a quelle che lo hanno già compilato. In meno di quattro mesi ha raccolto 270 compilazioni.</div>
         </div>
       </div>
       <blockquote>Ciao Matteo, si sta andando bene, continuo a chiamare tutti. Spesso mi arrivano dei messaggi di persone che chiedono maggiori informazioni... io li richiamo. C'è un modo per inserire anche queste persone nel file con le altre richieste?<cite>Anna, agenzia di incontri</cite></blockquote>
     </div>
   </div>
 
+  <!-- 4 · CENTRO ESTETICO OPEN DAY -->
   <div class="case">
     <div class="case-head">
-      <div class="sector">Agenzia immobiliare</div>
-      <div class="result"><span class="accent">8 immobili</span> acquisiti in 2 mesi</div>
+      <div class="sector">Centro estetico — Open Day</div>
+      <div class="result"><span class="accent">94 prenotazioni</span> con 593€ di pubblicità</div>
     </div>
     <div class="case-body">
+      <div class="stats">
+        <div><div class="stat-label">Periodo</div><div class="stat-value small">Open Day del 4 agosto e del 14 settembre 2026</div></div>
+        <div><div class="stat-label">Spesa</div><div class="stat-value">593€</div></div>
+        <div><div class="stat-label">Prenotazioni</div><div class="stat-value">94</div></div>
+        <div><div class="stat-label">Per prenotazione</div><div class="stat-value gold">6,31€</div></div>
+      </div>
       <div class="blocks">
         <div>
-          <div class="block-label">Situazione iniziale</div>
-          <div class="block-text">Si partiva da zero, in una zona con diverse agenzie concorrenti già radicate e conosciute da anni.</div>
+          <div class="block-label">Punto di partenza</div>
+          <div class="block-text">Il centro voleva lanciare gli Open Day con un budget pubblicitario contenuto.</div>
         </div>
         <div>
           <div class="block-label">Cosa ho fatto</div>
-          <div class="block-text">Ho costruito un sistema che raccontasse un modo di lavorare diverso da quello delle altre agenzie della zona, facendo leva su due prove concrete: la velocità di vendita e le video recensioni dei proprietari soddisfatti.</div>
+          <div class="block-text">Una campagna per ogni Open Day, con la prenotazione tramite modulo. Il primo ha raccolto 58 prenotazioni con 287€, a 4,96€ l'una. Il secondo ne ha raccolte 36 con 305€, a 8,49€ l'una.</div>
         </div>
       </div>
-      <blockquote>Finalmente ricevo richieste di persone che vogliono affidarmi la loro casa senza dover andare in giro a suonare i campanelli.<cite>Fabrizio A., agente immobiliare</cite></blockquote>
+      <blockquote>Open day riuscito benissimo, pensavamo di organizzarne un altro per il mese prossimo... secondo te si può fare?<cite>Simone, centro estetico</cite></blockquote>
     </div>
   </div>
 
+  <!-- 5 · SALONE CAPELLI RICCI -->
   <div class="case">
     <div class="case-head">
-      <div class="sector">Fotografo e videomaker</div>
-      <div class="result">Così tante richieste da <span class="accent">spegnere le ads</span></div>
+      <div class="sector">Salone di parrucchiere — percorso per capelli ricci</div>
+      <div class="result"><span class="accent">58 contatti</span> con 366€ di pubblicità</div>
     </div>
     <div class="case-body">
-      <div class="blocks">
-        <div>
-          <div class="block-label">Situazione iniziale</div>
-          <div class="block-text">Si partiva da zero. Luca sapeva fare bene il suo lavoro, ma non c'era ancora un modo chiaro di comunicarlo che lo distinguesse dagli altri fotografi della zona.</div>
-        </div>
+      <div class="stats">
+        <div><div class="stat-label">Periodo</div><div class="stat-value small">Dall'8 al 30 novembre 2026</div></div>
+        <div><div class="stat-label">Spesa</div><div class="stat-value">366€</div></div>
+        <div><div class="stat-label">Contatti</div><div class="stat-value">58</div></div>
+        <div><div class="stat-label">Per contatto</div><div class="stat-value gold">6,31€</div></div>
+      </div>
+      <div class="stats sales" style="--n:2">
+        <div><div class="stat-label">Clienti chiusi</div><div class="stat-value">5</div></div>
+        <div><div class="stat-label">CAC (Costo di Acquisizione Cliente)</div><div class="stat-value gold">73€</div></div>
+      </div>
+      <p class="stats-note">Dal CRM del cliente, al 29 novembre 2026. Un cliente chiuso è una persona che ha attivato il percorso o lasciato un acconto. Altri contatti sono ancora in corso.</p>
+      <div class="blocks single">
         <div>
           <div class="block-label">Cosa ho fatto</div>
-          <div class="block-text">Ho costruito il posizionamento tenendo insieme i suoi gusti personali e i numeri necessari per reggere un'attività di marketing sostenibile. Ho curato il rebranding e girato le ads per due pubblici specifici: agenzie immobiliari e host Airbnb.</div>
+          <div class="block-text">Una campagna con un modulo di qualifica per il percorso dedicato ai capelli ricci. Chi compila il modulo viene richiamato dal salone, che propone una consulenza.</div>
         </div>
       </div>
-      <div class="block-text" style="font-style:italic; color: var(--ink-soft); margin-bottom: 22px;">Il fatturato è cresciuto al punto da dover spegnere per un po' le campagne, per riuscire a stare dietro alle richieste in arrivo.</div>
-      <blockquote>Matte che dici se spegniamo le campagne? Al momento non riuscirei a gestire altre richieste..<cite>Luca C., Fotografo e Videomaker</cite></blockquote>
+      <div class="review case-review">
+      <div class="stars">★★★★★</div>
+      <p>Scrivere questa recensione per Matteo è un modo per ringraziarlo di aver cambiato davvero il modo in cui vivo e gestisco il mio salone di acconciatura. Quando ho deciso di affidargli il lato marketing e la crescita aziendale cercavo qualcuno che non si fermasse alla superficie, e ho trovato una persona con visione, metodo e una concretezza rara. Fin dal primo confronto mi ha aiutato a fare ordine, a dare un'identità chiara alla mia attività e a costruire una strategia pensata per durare, non per improvvisare. Una delle cose che più mi ha colpito e che mi porto dietro ogni giorno è il suo modo di riportare tutto con i piedi per terra: come dice sempre Matteo, non è il &quot;like&quot; che farà crescere un salone, ma il profitto che parla. È facile lasciarsi distrarre da metriche di vanità o da mode del momento, ma lui mi ha insegnato a guardare alla sostanza, al valore reale dei servizi, alla qualità dei clienti che entrano in poltrona e alla sostenibilità economica dell'intero lavoro. Al tempo stesso non ha mai perso la sensibilità per il mio mestiere e per l'anima del salone, trovando sempre soluzioni pratiche, misurabili e su misura. È presente, diretto, lucido e ti fa sentire seguito con serietà in ogni passaggio. Se hai un salone e vuoi crescere davvero con una strategia seria e non con semplici apparenze Matteo è la persona giusta a cui affidarti. Grazie di cuore per tutto quello che stiamo costruendo insieme!</p>
+      <div class="who"><strong>Alessandro Ompeo</strong><span>Google Recensioni</span></div>
     </div>
+    </div>
+  </div>
+
+  <!-- 6 · AGENZIA IMMOBILIARE -->
+  <div class="case">
+    <div class="case-head">
+      <div class="sector">Agenzia immobiliare — immobili di alto livello</div>
+      <div class="result"><span class="accent">7 immobili acquisiti</span> con 2.276€ di pubblicità</div>
+    </div>
+    <div class="case-body">
+      <div class="stats">
+        <div><div class="stat-label">Periodo</div><div class="stat-value small">Dal 17 settembre 2026, ancora attiva</div></div>
+        <div><div class="stat-label">Spesa</div><div class="stat-value">2.276€</div></div>
+        <div><div class="stat-label">Contatti</div><div class="stat-value">73</div></div>
+        <div><div class="stat-label">Per contatto</div><div class="stat-value gold">31,17€</div></div>
+      </div>
+      <div class="stats sales" style="--n:2">
+        <div><div class="stat-label">Immobili acquisiti</div><div class="stat-value">7</div></div>
+        <div><div class="stat-label">Pubblicità per immobile acquisito</div><div class="stat-value gold">325€</div></div>
+      </div>
+      <p class="stats-note">Dal CRM del cliente, al 7 dicembre 2026. Un immobile acquisito è un incarico di vendita ottenuto da chi ha compilato il modulo.</p>
+      <div class="blocks single">
+        <div>
+          <div class="block-label">Cosa ho fatto</div>
+          <div class="block-text">Campagne per acquisire immobili di alto livello, con due tipi di modulo. Il modulo di qualifica, con domande sull'immobile, ha portato 43 compilazioni a 41,78€ l'una. Il modulo istantaneo di Meta ne ha portate 30 a 15,97€ l'una. La spesa comprende solo le campagne che portano contatti.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7 · FOTOVOLTAICO -->
+  <div class="case">
+    <div class="case-head">
+      <div class="sector">Pulizia pannelli fotovoltaici</div>
+      <div class="result"><span class="accent">161 contatti</span> con 900€</div>
+    </div>
+    <div class="case-body">
+      <div class="stats">
+        <div><div class="stat-label">Periodo</div><div class="stat-value small">Dal 17 giugno 2026</div></div>
+        <div><div class="stat-label">Spesa</div><div class="stat-value">900€</div></div>
+        <div><div class="stat-label">Contatti</div><div class="stat-value">161</div></div>
+        <div><div class="stat-label">Per contatto</div><div class="stat-value gold">5,59€</div></div>
+      </div>
+      <div class="blocks single">
+        <div>
+          <div class="block-label">Cosa ho fatto</div>
+          <div class="block-text">Una campagna con il modulo di contatto direttamente dentro Facebook e Instagram, per un'azienda che pulisce pannelli fotovoltaici. Una sola campagna ha portato 161 contatti con 900€ di spesa.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8 · STUDIO MEDICO -->
+  <div class="case">
+    <div class="case-head">
+      <div class="sector">Studio medico — corsi posturali</div>
+      <div class="result"><span class="accent">179 contatti</span> a 6,74€ l'uno</div>
+    </div>
+    <div class="case-body">
+      <div class="stats">
+        <div><div class="stat-label">Periodo</div><div class="stat-value small">Dal 17 settembre 2026</div></div>
+        <div><div class="stat-label">Spesa</div><div class="stat-value">1.207€</div></div>
+        <div><div class="stat-label">Contatti</div><div class="stat-value">179</div></div>
+        <div><div class="stat-label">Per contatto</div><div class="stat-value gold">6,74€</div></div>
+      </div>
+      <div class="blocks single">
+        <div>
+          <div class="block-label">Cosa ho fatto</div>
+          <div class="block-text">Due campagne con modulo di contatto, dedicate ai corsi posturali in piscina. La prima, partita il 17 settembre, ha portato 107 contatti con 687€ (6,42€ l'uno). La seconda è partita l'11 novembre ed è ancora attiva: 72 contatti con 520€ (7,22€ l'uno).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9 · CONSULENZA PREVIDENZIALE -->
+  <div class="case">
+    <div class="case-head">
+      <div class="sector">Consulenza previdenziale</div>
+      <div class="result"><span class="accent">84 contatti</span> a 12,39€ l'uno</div>
+    </div>
+    <div class="case-body">
+      <div class="stats">
+        <div><div class="stat-label">Periodo</div><div class="stat-value small">Dal 25 agosto 2026, ancora attiva</div></div>
+        <div><div class="stat-label">Spesa</div><div class="stat-value">1.041€</div></div>
+        <div><div class="stat-label">Contatti</div><div class="stat-value">84</div></div>
+        <div><div class="stat-label">Per contatto</div><div class="stat-value gold">12,39€</div></div>
+      </div>
+      <div class="blocks single">
+        <div>
+          <div class="block-label">Cosa ho fatto</div>
+          <div class="block-text">Due campagne con modulo di contatto per una consulenza previdenziale. La prima è partita il 25 agosto, la seconda il 29 settembre. La seconda è ancora attiva e ha portato 67 contatti con 820€ (12,24€ l'uno).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 · CARPENTERIA -->
+  <div class="case">
+    <div class="case-head">
+      <div class="sector">Carpenteria metallica</div>
+      <div class="result"><span class="accent">92 contatti</span> a 12,54€ l'uno</div>
+    </div>
+    <div class="case-body">
+      <div class="stats">
+        <div><div class="stat-label">Periodo</div><div class="stat-value small">Dall'8 agosto 2026</div></div>
+        <div><div class="stat-label">Spesa</div><div class="stat-value">1.154€</div></div>
+        <div><div class="stat-label">Contatti</div><div class="stat-value">92</div></div>
+        <div><div class="stat-label">Per contatto</div><div class="stat-value gold">12,54€</div></div>
+      </div>
+      <div class="blocks single">
+        <div>
+          <div class="block-label">Cosa ho fatto</div>
+          <div class="block-text">Una campagna con modulo di contatto per la lavorazione di ferro e metalli. Ha raccolto 92 contatti con 1.154€ di spesa.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11 · INFISSI -->
+  <div class="case">
+    <div class="case-head">
+      <div class="sector">Infissi e serramenti</div>
+      <div class="result"><span class="accent">123 contatti</span> con 2.852€ di pubblicità</div>
+    </div>
+    <div class="case-body">
+      <div class="stats">
+        <div><div class="stat-label">Periodo</div><div class="stat-value small">Dal 10 luglio 2026, ancora attiva</div></div>
+        <div><div class="stat-label">Spesa</div><div class="stat-value">2.852€</div></div>
+        <div><div class="stat-label">Contatti</div><div class="stat-value">123</div></div>
+        <div><div class="stat-label">Per contatto</div><div class="stat-value gold">23,18€</div></div>
+      </div>
+      <div class="blocks single">
+        <div>
+          <div class="block-label">Cosa ho fatto</div>
+          <div class="block-text">Quattro campagne con modulo istantaneo di Meta per la sostituzione di infissi e finestre. Il modulo chiede quante finestre servono, entro quando e se si vuole un sopralluogo gratuito. I contatti passano all'azienda, che prepara il preventivo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2>Il prossimo caso <em>può essere il tuo.</em></h2>
+    <p>Il primo appuntamento è gratuito e senza impegno. Mi racconti la tua attività e vediamo insieme se ha senso collaborare.</p>
+    <a class="btn" href="https://calendar.app.google/CfDNrTWztkmmq8fr8">Prenota il primo appuntamento →</a>
+    <div class="note">Rispondo entro 24 ore · Massimo 5 clienti alla volta</div>
+  </div>
+
+  <div class="method-note">
+    <strong>Come leggere questi numeri.</strong> Un contatto equivale ad una richiesta di informazioni. Quanti contatti si trasformano in clienti dipende principalmente da come vengono gestiti dall'attività cliente e dalla sua capacità commerciale. Nel lavoro organizzato insieme, forniamo anche supporto commerciale per le attività che ne necessitano. I dati delle vendite vengono indicati solo nei casi studio dove il cliente ci ha concesso il permesso. Il ritorno sull'investimento è calcolato dividendo il totale del venduto per la spesa pubblicitaria dello stesso periodo, al lordo dei costi dell'attività.
   </div>
 
   <div class="section-head">
@@ -507,7 +720,7 @@
     <p>Recensioni lasciate direttamente da chi ha lavorato con me.</p>
   </div>
 
-  <div class="reviews-grid">
+  <div class="reviews-grid single">
 
     <div class="review">
       <div class="stars">★★★★★</div>
@@ -515,19 +728,8 @@
       <div class="who"><strong>Luca Campanale</strong><span>Google Recensioni</span></div>
     </div>
 
-    <div class="review">
-      <div class="stars">★★★★★</div>
-      <p>Super disponibile, sempre pronto a risolvere problemi: quando si lavora con la passione e la dedizione lo si capisce subito!</p>
-      <div class="who"><strong>Semplicemente Justin</strong><span>Google Recensioni</span></div>
-    </div>
 
-  </div>
 
-  <div class="cta">
-    <h2>Il prossimo caso <em>può essere il tuo.</em></h2>
-    <p>Primo appuntamento gratuito, senza impegno. Raccontami la tua attività e valutiamo insieme se ha senso collaborare.</p>
-    <a class="btn" href="https://calendar.app.google/CfDNrTWztkmmq8fr8">Prenota la call gratuita →</a>
-    <div class="note">Rispondo entro 24 ore · Massimo 5 clienti alla volta</div>
   </div>
 
   <footer>
